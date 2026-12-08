@@ -230,6 +230,13 @@ class DtFurnitureTest extends TestCase
     {
         $this->seed(DatabaseSeeder::class);
 
+        $this->get('/login')
+            ->assertStatus(200)
+            ->assertSee('Akun Demo Admin')
+            ->assertSee('admin@dtfurniture.com')
+            ->assertSee('password123')
+            ->assertSee('Isi Otomatis');
+
         // Login gagal
         $badLogin = $this->from('/login')->post('/login', [
             'email' => 'admin@dtfurniture.com',

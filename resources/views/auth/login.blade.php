@@ -106,6 +106,21 @@
                     </button>
                 </form>
 
+                <div class="alert alert-warning bg-light border border-warning-subtle rounded-3 p-3 mb-3 text-break" role="note">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                        <div class="small fw-bold text-dark">
+                            <i class="bi bi-key-fill text-warning-emphasis me-1"></i> Akun Demo Admin
+                        </div>
+                        <button type="button" id="btnFillDemo" class="btn btn-sm btn-outline-dark rounded-pill px-3 text-nowrap">
+                            <i class="bi bi-magic me-1"></i> Isi Otomatis
+                        </button>
+                    </div>
+                    <div class="small text-secondary lh-base">
+                        <div>Email: <code class="text-dark">admin@dtfurniture.com</code></div>
+                        <div>Password: <code class="text-dark">password123</code></div>
+                    </div>
+                </div>
+
                 <div class="text-center border-top pt-3">
                     <a href="{{ route('home') }}" class="text-decoration-none small text-muted">
                         <i class="bi bi-arrow-left me-1"></i> Kembali ke Halaman Utama
@@ -115,5 +130,26 @@
         </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const btnFill = document.getElementById('btnFillDemo');
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+
+            if (btnFill && emailInput && passwordInput) {
+                btnFill.addEventListener('click', function () {
+                    emailInput.value = 'admin@dtfurniture.com';
+                    passwordInput.value = 'password123';
+                    emailInput.classList.remove('is-invalid');
+                    passwordInput.classList.remove('is-invalid');
+
+                    btnFill.innerHTML = '<i class="bi bi-check2 me-1"></i> Terisi!';
+                    setTimeout(function () {
+                        btnFill.innerHTML = '<i class="bi bi-magic me-1"></i> Isi Otomatis';
+                    }, 1500);
+                });
+            }
+        });
+    </script>
 </body>
 </html>
